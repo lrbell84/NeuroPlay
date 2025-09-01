@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroPlay Prototype</title>
+  <link rel="stylesheet" href="src/ui/neuroUI.css">
+</head>
+<body data-theme="neutral">
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <img src="assets/logo.png" alt="NeuroPlay logo" class="logo-img" onerror="this.style.display='none'"/>
+        <div>
+          <div class="logo">NeuroPlay <span class="badge">Prototype</span></div>
+          <small>Privacy‑first, emotionally adaptive UI framework</small>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="badge">Theme <span id="themeName">neutral</span><span class="theme-dot" id="themeDot"></span></div>
+        <div class="badge">Engagement <span id="kpiEngage">0</span></div>
+        <label class="switch">
+          <input id="privacy" type="checkbox">
+          <span class="slider"></span>
+          <span class="switch-label">Privacy Mode</span>
+        </label>
+        <button class="btn" id="reset">Reset Memory</button>
+      </div>
+    </header>
+
+    <section class="banner fade-in" role="status" aria-live="polite">
+      <div>
+        <strong>Onboarding</strong> — Tell us how you're feeling. The interface adapts instantly.
+      </div>
+      <div class="inline-actions">
+        <button class="btn" id="demoPos" aria-label="Inject positive example">Try Positive</button>
+        <button class="btn" id="demoNeg" aria-label="Inject negative example">Try Negative</button>
+        <button class="btn" id="demoNeu" aria-label="Inject neutral example">Try Neutral</button>
+      </div>
+    </section>
+
+    <section class="versions card fade-in" aria-label="Version selector">
+      <h3>Select Version</h3>
+      <div class="segmented">
+        <button class="seg" id="verFree" aria-pressed="true">Free Trial</button>
+        <button class="seg" id="verPro">Pro</button>
+        <button class="seg" id="verFull">Full</button>
+      </div>
+      <p id="versionDisplay">Current Version: Free Trial</p>
+    </section>
+
+    <main class="grid">
+      <section class="card fade-in">
+        <h3>Emotional Input</h3>
+        <textarea id="input" placeholder="e.g., I'm frustrated with this form... or I'm excited to learn more!" aria-label="Your message"></textarea>
+        <div class="row">
+          <button class="btn primary" id="analyze">Analyze Sentiment</button>
+          <button class="btn" id="suggest">Suggest Prompt</button>
+          <button class="btn" id="randomize">Randomize Mood</button>
+        </div>
+
+        <div class="kpi">
+          <div class="k">Typing Pace <div><span id="kpiPace">–</span> ms/keystroke</div></div>
+          <div class="k">Cadence <div id="kpiCadence">neutral</div></div>
+          <div class="k">Mood Score <div id="kpiMood">0.00</div></div>
+        </div>
+
+        <div class="gauges">
+          <div class="meter">
+            <div class="meter-label">Sentiment</div>
+            <div class="meter-bar"><div id="gSent" class="meter-fill"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-label">Arousal</div>
+            <div class="meter-bar"><div id="gAros" class="meter-fill"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-label">Engagement</div>
+            <div class="meter-bar"><div id="gEng" class="meter-fill"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card fade-in">
+        <h3>Mutation History</h3>
+        <div id="history" class="mutations" aria-live="polite"></div>
+        <div class="row">
+          <button class="btn" id="export">Export Session</button>
+          <label class="btn file">
+            Import Session
+            <input type="file" id="import" accept="application/json" hidden>
+          </label>
+        </div>
+      </aside>
+    </main>
+
+    <section class="card fade-in">
+      <h3>Personalization</h3>
+      <div class="prefs">
+        <label>Intensity
+          <input type="range" id="intensity" min="0.5" max="1.5" step="0.05" value="1">
+        </label>
+        <label>Accessibility Contrast
+          <input type="checkbox" id="hiContrast">
+        </label>
+        <label>Reduced Motion
+          <input type="checkbox" id="reduceMotion">
+        </label>
+      </div>
+      <p class="note">Settings are saved locally and never leave your device.</p>
+    </section>
+
+    <section class="card fade-in">
+      <h3>Live Behavior</h3>
+      <p>Type fast/slow, add emojis, or shout in ALL CAPS. Tab away and come back. The UI adapts in real time.</p>
+      <div id="reactionStream" class="bubbles" aria-hidden="true"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="owner">
+        <img src="assets/creator.jpg" alt="Photo of creator" class="avatar" onerror="this.style.display='none'"/>
+        <div>Created by <strong>Lydia R. Bell</strong></div>
+      </div>
+      <div>NeuroPlay Prototype • MIT Licensed</div>
+    </footer>
+  </div>
+
+  <script src="src/core/neuroTrace.js"></script>
+  <script src="src/core/neuroSense.js"></script>
+  <script src="src/core/neuroPulse.js"></script>
+  <script src="src/core/neuroTheme.js"></script>
+  <script src="src/ui/neuroWidgets.js"></script>
+  <script src="src/ui/neuroPlay.js"></script>
+</body>
+</html>
